@@ -24,6 +24,19 @@ body {
   display: none;
 }
 
+.video-categories {
+  scrollbar-width: none;
+}
+
+.video-categories::-webkit-scrollbar {
+  display: none;
+}
+
+.watch-progress {
+  height: 3px;
+  cursor: pointer;
+}
+
 .story-progress {
   animation: story-progress 4s linear forwards;
 }

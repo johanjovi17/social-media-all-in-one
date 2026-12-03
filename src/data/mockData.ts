@@ -14,7 +14,16 @@ export type SocialPost = {
   caption: string
   likes: number
   isLiked: boolean
+  isSaved: boolean
   comments: PostComment[]
+}
+
+export type SocialStory = {
+  id: string
+  username: string
+  avatar: string
+  image: string
+  isOwn?: boolean
 }
 
 export type ChatMessage = {
@@ -56,6 +65,7 @@ export const initialPosts: SocialPost[] = [
     caption: 'A slow morning by the coast. Exactly where I needed to be 🌊',
     likes: 1284,
     isLiked: false,
+    isSaved: false,
     comments: [
       { id: 'comment-1', username: 'leo.martin', text: 'This looks unreal!', timestamp: '2h ago' },
       { id: 'comment-2', username: 'sophie.k', text: 'Adding this to our weekend list ✨', timestamp: '1h ago' },
@@ -70,6 +80,7 @@ export const initialPosts: SocialPost[] = [
     caption: 'Found my new favorite corner table ☕️',
     likes: 642,
     isLiked: true,
+    isSaved: false,
     comments: [
       { id: 'comment-3', username: 'maya.chen', text: 'Need to try this spot!', timestamp: '38m ago' },
     ],
@@ -83,6 +94,7 @@ export const initialPosts: SocialPost[] = [
     caption: 'Taking the long way through the garden 🌿',
     likes: 2301,
     isLiked: false,
+    isSaved: false,
     comments: [],
   },
   {
@@ -94,6 +106,7 @@ export const initialPosts: SocialPost[] = [
     caption: 'Worth every step. The mountains have a way of putting things in perspective.',
     likes: 987,
     isLiked: false,
+    isSaved: false,
     comments: [
       { id: 'comment-4', username: 'nina.p', text: 'What a view!', timestamp: '4h ago' },
     ],
@@ -107,6 +120,7 @@ export const initialPosts: SocialPost[] = [
     caption: 'Sunshine, tiled streets, and nowhere else to be ☀️',
     likes: 1735,
     isLiked: true,
+    isSaved: false,
     comments: [
       { id: 'comment-5', username: 'amina.r', text: 'Lisbon looks good on you!', timestamp: '3h ago' },
     ],
@@ -120,7 +134,54 @@ export const initialPosts: SocialPost[] = [
     caption: 'Desert skies doing their thing 🌅',
     likes: 856,
     isLiked: false,
+    isSaved: false,
     comments: [],
+  },
+]
+
+export const initialStories: SocialStory[] = [
+  {
+    id: 'story-you',
+    username: 'Your story',
+    avatar: 'https://picsum.photos/seed/you-avatar/96/96',
+    image: 'https://picsum.photos/seed/your-story/900/1600',
+    isOwn: true,
+  },
+  {
+    id: 'story-maya',
+    username: 'maya.chen',
+    avatar: 'https://picsum.photos/seed/maya-avatar/96/96',
+    image: 'https://picsum.photos/seed/maya-story/900/1600',
+  },
+  {
+    id: 'story-jordan',
+    username: 'jordan.lee',
+    avatar: 'https://picsum.photos/seed/jordan-avatar/96/96',
+    image: 'https://picsum.photos/seed/jordan-story/900/1600',
+  },
+  {
+    id: 'story-amina',
+    username: 'amina.r',
+    avatar: 'https://picsum.photos/seed/amina-avatar/96/96',
+    image: 'https://picsum.photos/seed/amina-story/900/1600',
+  },
+  {
+    id: 'story-theo',
+    username: 'theo.w',
+    avatar: 'https://picsum.photos/seed/theo-avatar/96/96',
+    image: 'https://picsum.photos/seed/theo-story/900/1600',
+  },
+  {
+    id: 'story-nina',
+    username: 'nina.patel',
+    avatar: 'https://picsum.photos/seed/nina-avatar/96/96',
+    image: 'https://picsum.photos/seed/nina-story/900/1600',
+  },
+  {
+    id: 'story-leo',
+    username: 'leo.martin',
+    avatar: 'https://picsum.photos/seed/leo-avatar/96/96',
+    image: 'https://picsum.photos/seed/leo-story/900/1600',
   },
 ]
 

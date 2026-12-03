@@ -16,9 +16,14 @@ type AppState = {
   videos: SocialVideo[]
 }
 
+type StoredPost = Omit<SocialPost, 'isSaved'> & { isSaved?: boolean }
+type StoredAppState = Omit<AppState, 'posts'> & { posts: StoredPost[] }
+
 interface AppContextValue extends AppState {
   toggleLike: (postId: string) => void
+  toggleSavedPost: (postId: string) => void
   addComment: (postId: string, username: string, text: string) => void
+  createPost: (post: Pick<SocialPost, 'image' | 'caption' | 'location'>) => void
   sendMessage: (chatId: string, text: string) => void
   toggleSavedVideo: (videoId: string) => void
 }
@@ -46,7 +51,7 @@ function isComment(value: unknown): value is PostComment {
   )
 }
 
-function isPost(value: unknown): value is SocialPost {
+function isPost(value: unknown): value is StoredPost {
   return (
     isRecord(value) &&
     typeof value.id === 'string' &&
@@ -57,6 +62,7 @@ function isPost(value: unknown): value is SocialPost {
     typeof value.caption === 'string' &&
     typeof value.likes === 'number' &&
     typeof value.isLiked === 'boolean' &&
+    (value.isSaved === undefined || typeof value.isSaved === 'boolean') &&
     Array.isArray(value.comments) &&
     value.comments.every(isComment)
   )
@@ -101,7 +107,7 @@ function isVideo(value: unknown): value is SocialVideo {
   )
 }
 
-function isStoredState(value: unknown): value is AppState {
+function isStoredState(value: unknown): value is StoredAppState {
   return (
     isRecord(value) &&
     Array.isArray(value.posts) &&
@@ -126,7 +132,10 @@ function loadInitialState(): AppState {
       return initialState
     }
 
-    return parsedValue
+    return {
+      ...parsedValue,
+      posts: parsedValue.posts.map((post) => ({ ...post, isSaved: post.isSaved ?? false })),
+    }
   } catch (error) {
     console.error(`Unable to load app data from "${STORAGE_KEY}". Using mock data.`, error)
     return initialState
@@ -159,6 +168,15 @@ export function AppProvider({ children }: { children: ReactNode }) {
     }))
   }
 
+  const toggleSavedPost = (postId: string) => {
+    setState((current) => ({
+      ...current,
+      posts: current.posts.map((post) =>
+        post.id === postId ? { ...post, isSaved: !post.isSaved } : post,
+      ),
+    }))
+  }
+
   const addComment = (postId: string, username: string, text: string) => {
     const trimmedText = text.trim()
     if (!trimmedText) throw new Error('Comment text cannot be empty.')
@@ -175,6 +193,23 @@ export function AppProvider({ children }: { children: ReactNode }) {
         post.id === postId ? { ...post, comments: [...post.comments, comment] } : post,
       ),
     }))
+  }
+
+  const createPost = (post: Pick<SocialPost, 'image' | 'caption' | 'location'>) => {
+    const newPost: SocialPost = {
+      id: crypto.randomUUID(),
+      username: 'you',
+      avatar: 'https://picsum.photos/seed/you-avatar/96/96',
+      location: post.location.trim() || 'Somewhere',
+      image: post.image,
+      caption: post.caption.trim(),
+      likes: 0,
+      isLiked: false,
+      isSaved: false,
+      comments: [],
+    }
+
+    setState((current) => ({ ...current, posts: [newPost, ...current.posts] }))
   }
 
   const sendMessage = (chatId: string, text: string) => {
@@ -206,7 +241,15 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   return (
     <AppContext.Provider
-      value={{ ...state, toggleLike, addComment, sendMessage, toggleSavedVideo }}
+      value={{
+        ...state,
+        toggleLike,
+        toggleSavedPost,
+        addComment,
+        createPost,
+        sendMessage,
+        toggleSavedVideo,
+      }}
     >
       {children}
     </AppContext.Provider>

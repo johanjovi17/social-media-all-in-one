@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Home, MessageCircle, PlaySquare } from 'lucide-react'
+import FeedScreen from './components/FeedScreen'
 import { AppProvider, useApp } from './context/AppContext'
 
 type Tab = 'feed' | 'chats' | 'videos'
@@ -12,16 +13,12 @@ const tabs: { id: Tab; label: string; icon: typeof Home }[] = [
 
 function TabContent({ activeTab }: { activeTab: Tab }) {
   const { chats, videos } = useApp()
+  if (activeTab === 'feed') return <FeedScreen />
+
   const unreadCount = chats.reduce((total, chat) => total + chat.unreadCount, 0)
   const savedCount = videos.filter((video) => video.isSaved).length
 
   const content = {
-    feed: {
-      eyebrow: 'YOUR DAILY MOMENTS',
-      title: 'Your feed, all in one place.',
-      description: 'A familiar space for catching up with the people you follow.',
-      icon: Home,
-    },
     chats: {
       eyebrow: 'STAY CONNECTED',
       title: 'Conversations start here.',
@@ -64,22 +61,24 @@ function AppShell() {
   const unreadCount = chats.reduce((total, chat) => total + chat.unreadCount, 0)
 
   return (
-    <div className="relative mx-auto flex min-h-screen min-h-dvh w-full max-w-[430px] flex-col overflow-hidden border-x border-gray-200 bg-white shadow-lg">
-      <header className="flex items-center justify-between border-b border-gray-100 px-5 pb-4 pt-[calc(env(safe-area-inset-top)+1rem)]">
-        <a
-          className="text-xl font-extrabold tracking-tight text-gray-950"
-          href="#feed"
-          onClick={(event) => {
-            event.preventDefault()
-            setActiveTab('feed')
-          }}
-        >
-          socially<span className="text-violet-600">.</span>
-        </a>
-        <span className="rounded-full bg-violet-50 px-3 py-1 text-xs font-semibold text-violet-700">
-          All your people
-        </span>
-      </header>
+    <div className="relative mx-auto flex min-h-screen min-h-dvh w-full max-w-[430px] flex-col border-x border-gray-200 bg-white shadow-lg">
+      {activeTab !== 'feed' && (
+        <header className="flex items-center justify-between border-b border-gray-100 px-5 pb-4 pt-[calc(env(safe-area-inset-top)+1rem)]">
+          <a
+            className="text-xl font-extrabold tracking-tight text-gray-950"
+            href="#feed"
+            onClick={(event) => {
+              event.preventDefault()
+              setActiveTab('feed')
+            }}
+          >
+            socially<span className="text-violet-600">.</span>
+          </a>
+          <span className="rounded-full bg-violet-50 px-3 py-1 text-xs font-semibold text-violet-700">
+            All your people
+          </span>
+        </header>
+      )}
 
       <TabContent activeTab={activeTab} />
 

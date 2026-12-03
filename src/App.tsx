@@ -84,7 +84,7 @@ function AppShell() {
 
   return (
     <div
-      className="app-shell relative mx-auto flex min-h-screen min-h-dvh w-full max-w-[430px] flex-col border-x border-gray-200 bg-white shadow-lg"
+      className="app-shell relative mx-auto flex min-h-screen min-h-dvh w-full max-w-[430px] flex-col border-x border-gray-200 shadow-lg"
       data-ui-theme={uiTheme ?? 'default'}
     >
       <TabContent

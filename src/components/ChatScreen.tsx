@@ -125,7 +125,7 @@ function ChatList({
         </div>
       </header>
 
-      <main className="flex-1 bg-white pb-24">
+      <main className="flex-1 pb-24">
         {filteredChats.length === 0 ? (
           <p className="px-6 py-12 text-center text-sm text-gray-500">
             {filter === 'unread' && !query

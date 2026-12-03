@@ -21,6 +21,8 @@ body {
   --brand-dark: #6d28d9;
   --brand-soft: #f5f3ff;
   --brand-ring: linear-gradient(to top right, #facc15, #f43f5e, #9333ea);
+  --page-tint: #fcfbff;
+  background-color: var(--page-tint);
 }
 
 .app-shell[data-ui-theme='instagram'] {
@@ -28,6 +30,7 @@ body {
   --brand-dark: #833ab4;
   --brand-soft: #fce7f3;
   --brand-ring: linear-gradient(45deg, #feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5);
+  --page-tint: #fdf8fc;
 }
 
 .app-shell[data-ui-theme='whatsapp'] {
@@ -35,6 +38,7 @@ body {
   --brand-dark: #075e54;
   --brand-soft: #d9fdd3;
   --brand-ring: linear-gradient(45deg, #25d366, #075e54);
+  --page-tint: #f6fbf7;
 }
 
 .app-shell[data-ui-theme='youtube'] {
@@ -42,6 +46,7 @@ body {
   --brand-dark: #c00024;
   --brand-soft: #fee2e2;
   --brand-ring: linear-gradient(45deg, #ff0033, #c00024);
+  --page-tint: #fff8f8;
 }
 
 .brand-accent-text {

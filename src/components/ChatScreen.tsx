@@ -1,12 +1,15 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import {
   ArrowLeft,
+  Camera,
   CheckCheck,
-  MessageCircle,
   MoreVertical,
+  Palette,
+  Phone,
   Search,
   Send,
   Smile,
+  Video,
 } from 'lucide-react'
 import { useApp } from '../context/AppContext'
 import type { ChatMessage, ChatThread } from '../data/mockData'
@@ -51,41 +54,83 @@ function ChatList({
   onSelect: (chat: ChatThread) => void
 }) {
   const [query, setQuery] = useState('')
+  const [filter, setFilter] = useState<'all' | 'unread'>('all')
   const normalizedQuery = query.trim().toLocaleLowerCase()
   const filteredChats = chats.filter(
     (chat) =>
-      chat.name.toLocaleLowerCase().includes(normalizedQuery) ||
-      chat.messages.some((message) =>
-        message.text.toLocaleLowerCase().includes(normalizedQuery),
-      ),
+      (filter === 'all' || chat.unreadCount > 0) &&
+      (chat.name.toLocaleLowerCase().includes(normalizedQuery) ||
+        chat.messages.some((message) =>
+          message.text.toLocaleLowerCase().includes(normalizedQuery),
+        )),
   )
 
   return (
     <div className="flex flex-1 flex-col">
-      <header className="sticky top-0 z-10 bg-[#075E54] pt-[calc(env(safe-area-inset-top)+0.75rem)] text-white">
+      <header className="sticky top-0 z-10 border-b border-gray-100 bg-white pt-[calc(env(safe-area-inset-top)+0.75rem)]">
         <div className="flex items-center justify-between px-5 pb-3">
-          <h1 className="text-2xl font-semibold tracking-tight">Chats</h1>
-          <MessageCircle aria-hidden="true" size={23} strokeWidth={1.8} />
+          <h1 className="brand-accent-text text-[26px] font-bold tracking-tight">WhatsApp</h1>
+          <div className="flex items-center gap-1">
+            <button
+              type="button"
+              aria-label="Open camera"
+              className="rounded-full p-2 text-gray-700 hover:bg-gray-100"
+            >
+              <Camera aria-hidden="true" size={21} strokeWidth={1.8} />
+            </button>
+            <button
+              type="button"
+              aria-label="More options"
+              className="rounded-full p-2 text-gray-700 hover:bg-gray-100"
+            >
+              <MoreVertical aria-hidden="true" size={21} strokeWidth={1.8} />
+            </button>
+          </div>
         </div>
-        <div className="px-4 pb-3">
-          <label className="flex h-10 items-center gap-2 rounded-lg bg-white/15 px-3 text-white">
-            <Search aria-hidden="true" size={18} className="shrink-0 text-white/80" />
+        <div className="px-4 pb-2">
+          <label className="flex h-10 items-center gap-2 rounded-lg bg-[#f0f2f5] px-3 text-gray-500">
+            <Search aria-hidden="true" size={18} className="shrink-0" />
             <input
               type="search"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               placeholder="Search name or message"
               aria-label="Search chats by name or message"
-              className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-white/70"
+              className="min-w-0 flex-1 bg-transparent text-sm text-gray-900 outline-none placeholder:text-gray-500"
             />
           </label>
+        </div>
+        <div className="flex gap-2 overflow-x-auto px-4 pb-3">
+          {([
+            { id: 'all', label: `All${filter === 'all' ? ` · ${chats.length}` : ''}` },
+            {
+              id: 'unread',
+              label: `Unread${filter === 'unread' ? ` · ${chats.filter((chat) => chat.unreadCount > 0).length}` : ''}`,
+            },
+          ] as const).map(({ id, label }) => (
+            <button
+              key={id}
+              type="button"
+              onClick={() => setFilter(id)}
+              aria-pressed={filter === id}
+              className={`shrink-0 rounded-full px-4 py-1.5 text-sm font-medium ${
+                filter === id
+                  ? 'bg-[#d9fdd3] text-[#075e54]'
+                  : 'bg-[#f0f2f5] text-gray-600 hover:bg-gray-200'
+              }`}
+            >
+              {label}
+            </button>
+          ))}
         </div>
       </header>
 
       <main className="flex-1 bg-white pb-24">
         {filteredChats.length === 0 ? (
           <p className="px-6 py-12 text-center text-sm text-gray-500">
-            No chats or messages match “{query}”.
+            {filter === 'unread' && !query
+              ? 'You’re all caught up.'
+              : `No chats or messages match “${query}”.`}
           </p>
         ) : (
           filteredChats.map((chat) => {
@@ -101,10 +146,10 @@ function ChatList({
                   <img
                     src={chat.avatar}
                     alt=""
-                    className="size-[52px] rounded-full object-cover"
+                    className="size-14 rounded-full object-cover"
                   />
                   {chat.isOnline && (
-                    <span className="absolute bottom-0 right-0 size-3 rounded-full border-2 border-white bg-[#25D366]" />
+                    <span className="brand-accent-bg absolute bottom-0 right-0 size-3 rounded-full border-2 border-white" />
                   )}
                 </span>
                 <span className="min-w-0 flex-1">
@@ -114,7 +159,7 @@ function ChatList({
                     </span>
                     <span
                       className={`shrink-0 text-[11px] ${
-                        chat.unreadCount ? 'text-[#128C7E]' : 'text-gray-400'
+                        chat.unreadCount ? 'brand-accent-text' : 'text-gray-400'
                       }`}
                     >
                       {lastMessage ? formatTimestamp(lastMessage.timestamp) : ''}
@@ -125,7 +170,7 @@ function ChatList({
                       {previewMessage(lastMessage)}
                     </span>
                     {chat.unreadCount > 0 && (
-                      <span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-[#25D366] px-1 text-[10px] font-semibold text-white">
+                      <span className="brand-accent-bg flex size-5 shrink-0 items-center justify-center rounded-full px-1 text-[10px] font-semibold text-white">
                         {chat.unreadCount > 99 ? '99+' : chat.unreadCount}
                       </span>
                     )}
@@ -143,9 +188,13 @@ function ChatList({
 function ChatRoom({
   chat,
   onBack,
+  themeLabel,
+  onChangeTheme,
 }: {
   chat: ChatThread
   onBack: () => void
+  themeLabel: string
+  onChangeTheme: () => void
 }) {
   const { sendMessage, addChatReply } = useApp()
   const [messageText, setMessageText] = useState('')
@@ -177,7 +226,7 @@ function ChatRoom({
 
   return (
     <section className="fixed inset-0 z-20 mx-auto flex h-[100dvh] w-full max-w-[430px] flex-col border-x border-gray-200 bg-[#EFEAE2]">
-      <header className="z-10 flex shrink-0 items-center gap-2 bg-[#075E54] px-2 pb-3 pt-[calc(env(safe-area-inset-top)+0.5rem)] text-white shadow-sm">
+      <header className="brand-chat-header z-10 flex shrink-0 items-center gap-2 px-2 pb-3 pt-[calc(env(safe-area-inset-top)+0.5rem)] text-white shadow-sm">
         <button
           type="button"
           aria-label="Back to chats"
@@ -192,11 +241,33 @@ function ChatRoom({
           className="size-10 rounded-full object-cover"
         />
         <div className="min-w-0 flex-1">
-          <p className="truncate text-sm font-semibold">{chat.name}</p>
+          <p className="truncate text-[15px] font-semibold">{chat.name}</p>
           <p aria-live="polite" className="text-xs text-white/80">
-            {isTyping ? 'typing...' : chat.isOnline ? 'online' : 'last seen recently'}
+            {isTyping ? 'typing…' : chat.isOnline ? 'online' : 'last seen recently'}
           </p>
         </div>
+        <button
+          type="button"
+          aria-label="Start video call"
+          className="rounded-full p-2 hover:bg-white/10"
+        >
+          <Video aria-hidden="true" size={20} />
+        </button>
+        <button
+          type="button"
+          aria-label="Start voice call"
+          className="rounded-full p-2 hover:bg-white/10"
+        >
+          <Phone aria-hidden="true" size={19} />
+        </button>
+        <button
+          type="button"
+          aria-label={`Change UI color theme (currently ${themeLabel})`}
+          onClick={onChangeTheme}
+          className="rounded-full p-2 hover:bg-white/10"
+        >
+          <Palette aria-hidden="true" size={19} />
+        </button>
         <button
           type="button"
           aria-label="More chat options"
@@ -222,7 +293,7 @@ function ChatRoom({
               <div
                 className={`max-w-[84%] rounded-xl px-3 py-2 shadow-sm ${
                   isOutgoing
-                    ? 'rounded-br-sm bg-[#D9FDD3]'
+                    ? 'rounded-br-sm brand-soft-bg'
                     : 'rounded-bl-sm bg-white'
                 }`}
               >
@@ -238,7 +309,7 @@ function ChatRoom({
                       aria-label="Read"
                       size={15}
                       strokeWidth={2}
-                      className="text-sky-500"
+                      className="brand-accent-text"
                     />
                   )}
                 </div>
@@ -297,7 +368,7 @@ function ChatRoom({
           type="submit"
           aria-label="Send message"
           disabled={!messageText.trim()}
-          className="flex size-11 shrink-0 items-center justify-center rounded-full bg-[#25D366] text-white transition-colors hover:bg-[#1daa61] disabled:bg-gray-300"
+          className="brand-accent-bg flex size-11 shrink-0 items-center justify-center rounded-full text-white transition-colors hover:brightness-90 disabled:bg-gray-300"
         >
           <Send aria-hidden="true" size={19} className="translate-x-px" />
         </button>
@@ -308,8 +379,12 @@ function ChatRoom({
 
 export default function ChatScreen({
   onRoomChange,
+  themeLabel,
+  onChangeTheme,
 }: {
   onRoomChange: (isOpen: boolean) => void
+  themeLabel: string
+  onChangeTheme: () => void
 }) {
   const { chats, markChatRead } = useApp()
   const [activeChatId, setActiveChatId] = useState<string | null>(null)
@@ -327,7 +402,13 @@ export default function ChatScreen({
   }
 
   return activeChat ? (
-    <ChatRoom key={activeChat.id} chat={activeChat} onBack={closeChat} />
+    <ChatRoom
+      key={activeChat.id}
+      chat={activeChat}
+      onBack={closeChat}
+      themeLabel={themeLabel}
+      onChangeTheme={onChangeTheme}
+    />
   ) : (
     <ChatList chats={chats} onSelect={openChat} />
   )

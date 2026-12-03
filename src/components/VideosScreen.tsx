@@ -127,7 +127,7 @@ function VideoCard({
           type="button"
           onClick={() => onToggleSaved(video.id)}
           className={`mt-1 rounded-full p-2 transition-colors ${
-            isSaved ? 'text-red-600' : 'text-gray-500 hover:bg-gray-100'
+            isSaved ? 'brand-accent-text' : 'text-gray-500 hover:bg-gray-100'
           }`}
           aria-label={isSaved ? 'Remove saved video' : 'Save video'}
           aria-pressed={isSaved}
@@ -250,7 +250,7 @@ function VideosScreen() {
         <div className="flex items-center gap-3 px-4 pb-3 pt-3">
           <div className="flex shrink-0 items-center gap-1.5" aria-label="YouTube">
             <svg aria-hidden="true" viewBox="0 0 32 23" className="h-5 w-7">
-              <rect width="32" height="23" rx="6" fill="#FF0033" />
+              <rect width="32" height="23" rx="6" className="brand-accent-fill" />
               <path d="M13 6.5 22 11.5 13 16.5Z" fill="white" />
             </svg>
             <span className="text-lg font-extrabold tracking-tight text-gray-950">YouTube</span>
@@ -291,7 +291,7 @@ function VideosScreen() {
                 aria-pressed={isActive}
                 className={`shrink-0 rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
                   isActive
-                    ? 'bg-gray-950 text-white'
+                    ? 'brand-accent-bg text-white'
                     : 'bg-gray-100 text-gray-800 hover:bg-gray-200'
                 }`}
               >
@@ -344,7 +344,7 @@ function VideosScreen() {
                     if (nextElapsedSeconds >= durationSeconds) setIsPlaying(false)
                   }}
                   aria-label="Video playback position"
-                  className="watch-progress w-full accent-red-600"
+                  className="brand-range watch-progress w-full"
                 />
                 <div className="flex items-center justify-between text-[11px] font-medium text-white">
                   <span>
@@ -393,7 +393,7 @@ function VideosScreen() {
                   className={`shrink-0 rounded-full px-4 py-2 text-xs font-bold transition-colors ${
                     subscriptions.includes(selectedVideo.channel)
                       ? 'bg-gray-100 text-gray-700'
-                      : 'bg-gray-950 text-white hover:bg-gray-800'
+                      : 'brand-accent-bg text-white hover:brightness-90'
                   }`}
                 >
                   {subscriptions.includes(selectedVideo.channel) ? 'Subscribed' : 'Subscribe'}
@@ -407,7 +407,7 @@ function VideosScreen() {
                   aria-pressed={reactions[selectedVideo.id] === 1}
                   className={`flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold ${
                     reactions[selectedVideo.id] === 1
-                      ? 'bg-gray-950 text-white'
+                      ? 'brand-accent-bg text-white'
                       : 'bg-gray-100 text-gray-800 hover:bg-gray-200'
                   }`}
                 >
@@ -421,7 +421,7 @@ function VideosScreen() {
                   aria-label="Dislike video"
                   className={`rounded-full px-4 py-2 ${
                     reactions[selectedVideo.id] === -1
-                      ? 'bg-gray-950 text-white'
+                      ? 'brand-accent-bg text-white'
                       : 'bg-gray-100 text-gray-800 hover:bg-gray-200'
                   }`}
                 >
@@ -434,7 +434,7 @@ function VideosScreen() {
                   aria-label={selectedVideo.isSaved ? 'Remove saved video' : 'Save video'}
                   className={`ml-auto rounded-full px-3 py-2 ${
                     selectedVideo.isSaved
-                      ? 'bg-red-50 text-red-600'
+                      ? 'brand-soft-button'
                       : 'bg-gray-100 text-gray-800 hover:bg-gray-200'
                   }`}
                 >

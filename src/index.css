@@ -16,6 +16,72 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+.app-shell {
+  --brand-primary: #7c3aed;
+  --brand-dark: #6d28d9;
+  --brand-soft: #f5f3ff;
+  --brand-ring: linear-gradient(to top right, #facc15, #f43f5e, #9333ea);
+}
+
+.app-shell[data-ui-theme='instagram'] {
+  --brand-primary: #c13584;
+  --brand-dark: #833ab4;
+  --brand-soft: #fce7f3;
+  --brand-ring: linear-gradient(45deg, #feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5);
+}
+
+.app-shell[data-ui-theme='whatsapp'] {
+  --brand-primary: #25d366;
+  --brand-dark: #075e54;
+  --brand-soft: #d9fdd3;
+  --brand-ring: linear-gradient(45deg, #25d366, #075e54);
+}
+
+.app-shell[data-ui-theme='youtube'] {
+  --brand-primary: #ff0033;
+  --brand-dark: #c00024;
+  --brand-soft: #fee2e2;
+  --brand-ring: linear-gradient(45deg, #ff0033, #c00024);
+}
+
+.brand-accent-text {
+  color: var(--brand-dark);
+}
+
+.brand-accent-bg {
+  background-color: var(--brand-primary);
+}
+
+.brand-accent-fill {
+  fill: var(--brand-primary);
+}
+
+.brand-soft-bg {
+  background-color: var(--brand-soft);
+}
+
+.brand-soft-button {
+  color: var(--brand-dark);
+  background-color: var(--brand-soft);
+}
+
+.brand-chat-header {
+  background-color: var(--brand-dark);
+}
+
+.brand-story-ring {
+  background: var(--brand-ring);
+}
+
+.brand-focus:focus {
+  border-color: var(--brand-primary);
+  --tw-ring-color: var(--brand-soft);
+}
+
+.brand-range {
+  accent-color: var(--brand-primary);
+}
+
 .story-tray {
   scrollbar-width: none;
 }

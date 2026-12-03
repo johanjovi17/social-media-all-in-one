@@ -28,7 +28,7 @@ function StoriesTray({ onSelect }: { onSelect: (story: SocialStory) => void }) {
               className={`relative rounded-full p-[2.5px] ${
                 story.isOwn
                   ? 'bg-gray-200'
-                  : 'bg-gradient-to-tr from-yellow-400 via-rose-500 to-purple-600'
+                  : 'brand-story-ring'
               }`}
             >
               <span className="block rounded-full bg-white p-[2px]">
@@ -39,7 +39,7 @@ function StoriesTray({ onSelect }: { onSelect: (story: SocialStory) => void }) {
                 />
               </span>
               {story.isOwn && (
-                <span className="absolute bottom-0 right-0 flex size-5 items-center justify-center rounded-full border-2 border-white bg-sky-500 text-white">
+                <span className="brand-accent-bg absolute bottom-0 right-0 flex size-5 items-center justify-center rounded-full border-2 border-white text-white">
                   <Plus aria-hidden="true" size={13} strokeWidth={3} />
                 </span>
               )}
@@ -144,7 +144,7 @@ function CommentForm({
       <button
         type="submit"
         disabled={!text.trim()}
-        className="text-sm font-semibold text-sky-600 disabled:text-sky-300"
+        className="brand-accent-text text-sm font-semibold disabled:opacity-50"
       >
         Post
       </button>
@@ -263,13 +263,13 @@ function PostCard({
             type="button"
             aria-label={post.isLiked ? 'Unlike post' : 'Like post'}
             onClick={() => toggleLike(post.id)}
-            className={`transition-transform active:scale-90 ${post.isLiked ? 'text-rose-500' : 'text-gray-900 hover:text-gray-500'}`}
+            className={`transition-transform active:scale-90 ${post.isLiked ? 'brand-accent-text' : 'text-gray-900 hover:text-gray-500'}`}
           >
             <Heart
               aria-hidden="true"
               size={25}
               strokeWidth={1.8}
-              className={post.isLiked ? 'fill-rose-500' : ''}
+              className={post.isLiked ? 'brand-accent-fill' : ''}
             />
           </button>
           <button
@@ -457,7 +457,7 @@ function CreatePostModal({
           <button
             type="button"
             onClick={chooseRandomImage}
-            className="flex w-full items-center justify-center gap-2 rounded-xl bg-violet-50 px-4 py-3 text-sm font-semibold text-violet-700 hover:bg-violet-100"
+            className="brand-soft-button flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold hover:brightness-95"
           >
             <Plus aria-hidden="true" size={18} />
             Choose a random photo
@@ -470,7 +470,7 @@ function CreatePostModal({
               value={imageUrl}
               onChange={(event) => setImageUrl(event.target.value)}
               placeholder="https://example.com/photo.jpg"
-              className="mt-1.5 w-full rounded-lg border border-gray-200 px-3 py-2.5 text-sm font-normal text-gray-900 outline-none focus:border-violet-400 focus:ring-2 focus:ring-violet-100"
+              className="brand-focus mt-1.5 w-full rounded-lg border border-gray-200 px-3 py-2.5 text-sm font-normal text-gray-900 outline-none focus:ring-2"
             />
           </label>
           {imageUrl && (
@@ -488,7 +488,7 @@ function CreatePostModal({
               rows={3}
               maxLength={2200}
               placeholder="Write a caption..."
-              className="mt-1.5 w-full resize-none rounded-lg border border-gray-200 px-3 py-2.5 text-sm font-normal text-gray-900 outline-none focus:border-violet-400 focus:ring-2 focus:ring-violet-100"
+              className="brand-focus mt-1.5 w-full resize-none rounded-lg border border-gray-200 px-3 py-2.5 text-sm font-normal text-gray-900 outline-none focus:ring-2"
             />
           </label>
           <label className="block text-sm font-medium text-gray-700">
@@ -498,13 +498,13 @@ function CreatePostModal({
               onChange={(event) => setLocation(event.target.value)}
               maxLength={120}
               placeholder="Add a location"
-              className="mt-1.5 w-full rounded-lg border border-gray-200 px-3 py-2.5 text-sm font-normal text-gray-900 outline-none focus:border-violet-400 focus:ring-2 focus:ring-violet-100"
+              className="brand-focus mt-1.5 w-full rounded-lg border border-gray-200 px-3 py-2.5 text-sm font-normal text-gray-900 outline-none focus:ring-2"
             />
           </label>
           {error && <p role="alert" className="text-sm text-rose-600">{error}</p>}
           <button
             type="submit"
-            className="flex w-full items-center justify-center gap-2 rounded-xl bg-violet-600 px-4 py-3 text-sm font-semibold text-white hover:bg-violet-700"
+            className="brand-accent-bg flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold text-white hover:brightness-90"
           >
             <Check aria-hidden="true" size={18} />
             Share post

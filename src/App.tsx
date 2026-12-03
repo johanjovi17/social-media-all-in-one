@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react'
-import { Home, MessageCircle, Palette, PlaySquare } from 'lucide-react'
+import { useEffect, useState, type CSSProperties } from 'react'
+import { Home, MessageCircle, Palette, PlaySquare, Sparkles } from 'lucide-react'
 import ChatScreen from './components/ChatScreen'
 import FeedScreen from './components/FeedScreen'
 import VideosScreen from './components/VideosScreen'
@@ -7,9 +7,78 @@ import { AppProvider, useApp } from './context/AppContext'
 
 type Tab = 'feed' | 'chats' | 'videos'
 type UiTheme = 'instagram' | 'whatsapp' | 'youtube'
+type NeonPalette = { backgroundColor: string; textColor: string }
 
 const uiThemes: UiTheme[] = ['instagram', 'whatsapp', 'youtube']
 const UI_THEME_KEY = 'socially-ui-theme'
+const NEON_PALETTE_KEY = 'socially-neon-palette'
+const HEX_CHARACTERS = '0123456789ABCDEF'
+
+function randomHexColor(): string {
+  return `#${Array.from(
+    { length: 6 },
+    () => HEX_CHARACTERS[Math.floor(Math.random() * HEX_CHARACTERS.length)],
+  ).join('')}`
+}
+
+function getRelativeLuminance(hexColor: string): number {
+  const channels = hexColor
+    .slice(1)
+    .match(/.{2}/g)
+    ?.map((channel) => Number.parseInt(channel, 16) / 255)
+    .map((channel) => (channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4))
+
+  if (!channels || channels.length !== 3) throw new Error('Expected a six-digit hex color.')
+  return 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2]
+}
+
+function getContrastRatio(firstColor: string, secondColor: string): number {
+  const firstLuminance = getRelativeLuminance(firstColor)
+  const secondLuminance = getRelativeLuminance(secondColor)
+  const lighter = Math.max(firstLuminance, secondLuminance)
+  const darker = Math.min(firstLuminance, secondLuminance)
+  return (lighter + 0.05) / (darker + 0.05)
+}
+
+function loadNeonPalette(): NeonPalette | null {
+  if (typeof window === 'undefined') return null
+  try {
+    const storedPalette = window.localStorage.getItem(NEON_PALETTE_KEY)
+    if (storedPalette === null) return null
+    const parsedPalette: unknown = JSON.parse(storedPalette)
+    if (
+      typeof parsedPalette === 'object' &&
+      parsedPalette !== null &&
+      'backgroundColor' in parsedPalette &&
+      'textColor' in parsedPalette &&
+      typeof parsedPalette.backgroundColor === 'string' &&
+      /^#[\dA-F]{6}$/i.test(parsedPalette.backgroundColor) &&
+      typeof parsedPalette.textColor === 'string' &&
+      /^#[\dA-F]{6}$/i.test(parsedPalette.textColor)
+    ) {
+      return {
+        backgroundColor: parsedPalette.backgroundColor,
+        textColor: parsedPalette.textColor,
+      }
+    }
+    console.error(`Stored neon palette in "${NEON_PALETTE_KEY}" is invalid.`)
+  } catch (error) {
+    console.error(`Unable to load neon palette from "${NEON_PALETTE_KEY}".`, error)
+  }
+  return null
+}
+
+function randomNeonPalette(): NeonPalette {
+  let backgroundColor = randomHexColor()
+  let textColor = randomHexColor()
+
+  while (getContrastRatio(backgroundColor, textColor) < 4.5) {
+    backgroundColor = randomHexColor()
+    textColor = randomHexColor()
+  }
+
+  return { backgroundColor, textColor }
+}
 
 function isUiTheme(value: string): value is UiTheme {
   return uiThemes.some((theme) => theme === value)
@@ -62,16 +131,24 @@ function AppShell() {
   const [activeTab, setActiveTab] = useState<Tab>('feed')
   const [chatRoomOpen, setChatRoomOpen] = useState(false)
   const [uiTheme, setUiTheme] = useState<UiTheme | null>(loadUiTheme)
+  const [neonPalette, setNeonPalette] = useState<NeonPalette | null>(loadNeonPalette)
   const { chats } = useApp()
   const unreadCount = chats.reduce((total, chat) => total + chat.unreadCount, 0)
-  const themeLabel = uiTheme ? uiTheme[0].toUpperCase() + uiTheme.slice(1) : 'Original'
+  const themeLabel = neonPalette
+    ? 'Neon'
+    : uiTheme
+      ? uiTheme[0].toUpperCase() + uiTheme.slice(1)
+      : 'Original'
 
   const cycleUiTheme = () => {
+    setNeonPalette(null)
     setUiTheme((currentTheme) => {
       const currentIndex = currentTheme ? uiThemes.indexOf(currentTheme) : -1
       return uiThemes[(currentIndex + 1) % uiThemes.length]
     })
   }
+
+  const randomizeColors = () => setNeonPalette(randomNeonPalette())
 
   useEffect(() => {
     if (uiTheme === null || typeof window === 'undefined') return
@@ -82,10 +159,36 @@ function AppShell() {
     }
   })
 
+  useEffect(() => {
+    if (typeof window === 'undefined') return
+    try {
+      if (neonPalette) {
+        window.localStorage.setItem(NEON_PALETTE_KEY, JSON.stringify(neonPalette))
+      } else {
+        window.localStorage.removeItem(NEON_PALETTE_KEY)
+      }
+    } catch (error) {
+      console.error(`Unable to save neon palette to "${NEON_PALETTE_KEY}".`, error)
+    }
+  }, [neonPalette])
+
+  const neonStyle: CSSProperties | undefined = neonPalette
+    ? ({
+      '--brand-primary': neonPalette.backgroundColor,
+      '--brand-dark': neonPalette.textColor,
+      '--brand-soft': neonPalette.backgroundColor,
+      '--brand-secondary': neonPalette.backgroundColor,
+      '--brand-secondary-dark': neonPalette.textColor,
+      '--brand-ring': neonPalette.backgroundColor,
+      '--page-tint': neonPalette.backgroundColor,
+      } as CSSProperties)
+    : undefined
+
   return (
     <div
       className="app-shell relative mx-auto flex min-h-screen min-h-dvh w-full max-w-[430px] flex-col border-x border-gray-200 shadow-lg"
-      data-ui-theme={uiTheme ?? 'default'}
+      data-ui-theme={neonPalette ? 'neon' : uiTheme ?? 'default'}
+      style={neonStyle}
     >
       <TabContent
         activeTab={activeTab}
@@ -99,7 +202,7 @@ function AppShell() {
           aria-label="Main navigation"
           className="fixed inset-x-0 bottom-0 z-10 mx-auto w-full max-w-[430px] border-t border-gray-200 bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur"
         >
-          <div className="grid h-16 grid-cols-4">
+          <div className="grid h-16 grid-cols-5">
             {tabs.map(({ id, label, icon: Icon }) => {
               const isActive = activeTab === id
               return (
@@ -138,7 +241,17 @@ function AppShell() {
               }`}
             >
               <Palette aria-hidden="true" size={21} />
-              <span>{uiTheme ?? 'Theme'}</span>
+              <span>Theme</span>
+            </button>
+            <button
+              type="button"
+              onClick={randomizeColors}
+              aria-label="Randomize neon colors"
+              title="Randomize neon colors"
+              className="neon-action flex flex-col items-center justify-center gap-1 text-xs font-medium text-gray-700 transition-colors"
+            >
+              <Sparkles aria-hidden="true" size={21} />
+              <span>Random</span>
             </button>
           </div>
         </nav>

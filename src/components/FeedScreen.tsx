@@ -568,10 +568,10 @@ export default function FeedScreen() {
       <header className="sticky top-0 z-20 flex items-center justify-between border-b border-gray-100 bg-white/95 px-4 pb-3 pt-[calc(env(safe-area-inset-top)+0.75rem)] backdrop-blur">
         <a
           href="#feed"
-          aria-label="Socially feed"
+          aria-label="Instagram feed"
           className="font-serif text-[26px] font-bold italic leading-none tracking-tight text-gray-950"
         >
-          socially
+          Instagram
         </a>
         <div className="flex items-center gap-4">
           <button

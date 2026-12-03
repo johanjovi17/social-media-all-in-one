@@ -49,6 +49,71 @@ body {
   --page-tint: #fff8f8;
 }
 
+.app-shell[data-ui-theme='neon'] {
+  background-color: var(--brand-primary);
+  background-image: none;
+}
+
+.app-shell[data-ui-theme='neon'] header:not(.brand-chat-header),
+.app-shell[data-ui-theme='neon'] nav {
+  background-color: var(--brand-primary);
+  background-image: none;
+}
+
+.app-shell[data-ui-theme='neon'] .brand-accent-bg,
+.app-shell[data-ui-theme='neon'] .brand-chat-header {
+  background-color: var(--brand-primary);
+  background-image: none;
+}
+
+.app-shell[data-ui-theme='neon'] * {
+  color: var(--brand-dark);
+  -webkit-text-fill-color: currentColor;
+}
+
+.app-shell[data-ui-theme='neon'] ::placeholder {
+  color: var(--brand-dark);
+  opacity: 0.75;
+}
+
+.app-shell[data-ui-theme='neon'] .bg-black,
+.app-shell[data-ui-theme='neon'] .bg-gray-950,
+.app-shell[data-ui-theme='neon'] .bg-gray-900 {
+  background-color: var(--brand-primary);
+}
+
+.app-shell[data-ui-theme='neon'] [class~='bg-black/15'] {
+  background-color: color-mix(in srgb, var(--brand-primary) 15%, transparent);
+}
+
+.app-shell[data-ui-theme='neon'] [class~='bg-black/40'] {
+  background-color: color-mix(in srgb, var(--brand-primary) 40%, transparent);
+}
+
+.app-shell[data-ui-theme='neon'] [class~='bg-black/50'] {
+  background-color: color-mix(in srgb, var(--brand-primary) 50%, transparent);
+}
+
+.app-shell[data-ui-theme='neon'] [class~='bg-black/55'] {
+  background-color: color-mix(in srgb, var(--brand-primary) 55%, transparent);
+}
+
+.app-shell[data-ui-theme='neon'] [class~='bg-black/80'] {
+  background-color: color-mix(in srgb, var(--brand-primary) 80%, transparent);
+}
+
+.app-shell[data-ui-theme='neon'] [class~='from-black/50'] {
+  --tw-gradient-from: color-mix(in srgb, var(--brand-primary) 50%, transparent);
+}
+
+.app-shell[data-ui-theme='neon'] [class~='from-black/80'] {
+  --tw-gradient-from: color-mix(in srgb, var(--brand-primary) 80%, transparent);
+}
+
+.app-shell[data-ui-theme='neon'] [class~='to-black/20'] {
+  --tw-gradient-to: color-mix(in srgb, var(--brand-primary) 20%, transparent);
+}
+
 .brand-accent-text {
   color: var(--brand-dark);
 }
@@ -68,6 +133,11 @@ body {
 .brand-soft-button {
   color: var(--brand-dark);
   background-color: var(--brand-soft);
+}
+
+.app-shell[data-ui-theme='neon'] .brand-soft-button {
+  background-color: var(--brand-primary);
+  background-image: none;
 }
 
 .brand-chat-header {

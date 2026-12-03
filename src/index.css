@@ -32,6 +32,28 @@ body {
   animation: double-tap-heart 850ms ease-out forwards;
 }
 
+.chat-wallpaper {
+  background-color: #efeae2;
+  background-image: radial-gradient(rgba(7, 94, 84, 0.045) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.typing-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 9999px;
+  background: #7b858b;
+  animation: typing-bounce 900ms ease-in-out infinite;
+}
+
+.animation-delay-150 {
+  animation-delay: 150ms;
+}
+
+.animation-delay-300 {
+  animation-delay: 300ms;
+}
+
 @keyframes story-progress {
   from {
     width: 0;
@@ -57,5 +79,16 @@ body {
   100% {
     opacity: 0;
     transform: translate(-50%, -50%) scale(1.2);
+  }
+}
+
+@keyframes typing-bounce {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+  }
+  30% {
+    transform: translateY(-4px);
   }
 }

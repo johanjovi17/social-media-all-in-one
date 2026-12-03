@@ -25,6 +25,8 @@ interface AppContextValue extends AppState {
   addComment: (postId: string, username: string, text: string) => void
   createPost: (post: Pick<SocialPost, 'image' | 'caption' | 'location'>) => void
   sendMessage: (chatId: string, text: string) => void
+  addChatReply: (chatId: string, sender: string, text: string) => void
+  markChatRead: (chatId: string) => void
   toggleSavedVideo: (videoId: string) => void
 }
 
@@ -230,6 +232,36 @@ export function AppProvider({ children }: { children: ReactNode }) {
     }))
   }
 
+  const addChatReply = (chatId: string, sender: string, text: string) => {
+    const reply: ChatMessage = {
+      id: crypto.randomUUID(),
+      sender,
+      text,
+      timestamp: new Date().toISOString(),
+    }
+
+    setState((current) => ({
+      ...current,
+      chats: current.chats.map((chat) =>
+        chat.id === chatId
+          ? {
+              ...chat,
+              messages: [...chat.messages, reply],
+            }
+          : chat,
+      ),
+    }))
+  }
+
+  const markChatRead = (chatId: string) => {
+    setState((current) => ({
+      ...current,
+      chats: current.chats.map((chat) =>
+        chat.id === chatId ? { ...chat, unreadCount: 0 } : chat,
+      ),
+    }))
+  }
+
   const toggleSavedVideo = (videoId: string) => {
     setState((current) => ({
       ...current,
@@ -248,6 +280,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
         addComment,
         createPost,
         sendMessage,
+        addChatReply,
+        markChatRead,
         toggleSavedVideo,
       }}
     >
